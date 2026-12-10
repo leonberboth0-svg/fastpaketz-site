@@ -2,6 +2,7 @@
 <html lang="de">
 <head>
 <meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'none'; style-src 'self'; img-src 'self'; font-src 'none'; connect-src 'none'; media-src 'none'; object-src 'none'; frame-src 'none'; worker-src 'none'; manifest-src 'self'; base-uri 'self'; form-action 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>FastPaketz: Fotos rein. Inserat raus. (Bald verfügbar)</title>
 <meta name="description" content="FastPaketz ist ein Werkzeug in Entwicklung für Leute, die gebrauchte Kleidung online verkaufen: Fotos und ein paar Angaben rein, fertiger Inseratstext raus. Noch nicht verfügbar.">
@@ -58,11 +59,14 @@
         <p>Die App entsteht zuerst auf Deutsch. Weitere Sprachen folgen.</p>
       </div>
     </div>
-    <div class="buehne">
-      <figure><img class="abzug" src="../img/beispiel-jeansjacke.webp" width="420" height="525" alt="Zeichnung einer Jeansjacke auf Holzuntergrund"></figure>
-      <figure><img class="abzug" src="../img/beispiel-regenjacke.webp" width="420" height="525" alt="Zeichnung einer Regenjacke"></figure>
-      <figure><img class="abzug" src="../img/beispiel-pullover.webp" width="420" height="525" alt="Zeichnung eines Pullovers"></figure>
-    </div>
+    <figure class="buehne">
+      <div class="kacheln">
+        <div class="kachel"><img class="abzug" src="../img/app-preisschild.webp" width="390" height="488" alt="FastPaketz-App, Schritt Preis: ein oranges Preisschild zeigt Mutig, 24 Euro, 12 Euro Gewinn, darunter Fair 20 Euro und Schnell weg 16 Euro."><p>Am Preisschild ziehen: Schnell weg, Fair oder Mutig</p></div>
+        <div class="kachel"><img class="abzug" src="../img/app-foto-original.webp" width="390" height="488" alt="FastPaketz-App, Schritt Fotos: das unbearbeitete Originalfoto eines schwarzen Beispiel-T-Shirts ist gewählt."><p>Originalfoto, für Vinted vorausgewählt</p></div>
+        <div class="kachel"><img class="abzug" src="../img/app-foto-holz.webp" width="390" height="488" alt="Dasselbe Beispiel-T-Shirt als wählbare Fotofassung auf Holzhintergrund."><p>Wahlweise: neuer Hintergrund, als bearbeitet markiert, nicht für Vinted</p></div>
+      </div>
+      <figcaption>Entwicklungsversion, Beispielteile.</figcaption>
+    </figure>
   </div>
 </section>
 
@@ -86,6 +90,21 @@
         <p>Die Packliste zeigt, was noch raus muss und wo es liegt. Danach siehst du, was nach Einkauf und Verpackung übrig bleibt.</p>
       </li>
     </ol>
+  </div>
+</section>
+
+<section class="abschnitt" id="kostenlos" aria-labelledby="kostenlos-titel">
+  <div class="breite">
+    <div class="abschnitt-kopf">
+      <h2 id="kostenlos-titel">Schon heute kostenlos</h2>
+      <p>Die App ist noch nicht fertig. Das hier schon, und es kostet nichts.</p>
+    </div>
+    <ul class="karten karten-vier">
+      <li><h3><a href="preis-check.html">Preis-Check</a></h3><p>Drei Preisvorschläge aus deinem Einkaufspreis, mit deinem Gewinn. Rechnet nur in deinem Browser.</p></li>
+      <li><h3><a href="vorlagen/">Kostenlose Vorlagen</a></h3><p>Packliste, Preistabelle, Foto-Checkliste und 30-Tage-Blatt. Auch als PDF-Starter-Paket.</p></li>
+      <li><h3><a href="blog/">Blog</a></h3><p>Was sich auf Vinted verkauft, wie du deinen Preis findest und DAC7 erklärt.</p></li>
+      <li><h3><a href="vergleich-selbst-schreiben.html">FastPaketz oder selbst schreiben</a></h3><p>Ein ehrlicher Vergleich, ohne erfundene Zahlen.</p></li>
+    </ul>
   </div>
 </section>
 
@@ -208,8 +227,12 @@
 
 <footer class="fuss">
   <div class="breite">
-    <nav aria-label="Rechtliches">
+    <nav aria-label="Mehr von FastPaketz">
       <ul>
+        <li><a href="preis-check.html">Preis-Check</a></li>
+        <li><a href="vergleich-selbst-schreiben.html">FastPaketz oder selbst schreiben</a></li>
+        <li><a href="blog/">Blog</a></li>
+        <li><a href="vorlagen/">Kostenlose Vorlagen</a></li>
         <li><a href="impressum.html">Impressum</a></li>
         <li><a href="datenschutz.html">Datenschutz</a></li>
         <li><a href="../" hreflang="en" lang="en">English</a></li>

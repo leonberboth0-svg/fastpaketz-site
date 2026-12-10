@@ -1,4 +1,5 @@
-/* FastPaketz "coming soon" site. Static, no external requests, no web fonts, no JavaScript.
+/* FastPaketz "coming soon" site. Static, no external requests, no web fonts.
+   JavaScript only on the price check pages (same-origin module, no requests, no storage).
    Colours as in the app (app/ea/design.css). */
 :root {
   color-scheme: dark;
@@ -76,11 +77,22 @@ h1 .zwei { color: var(--accent-text); }
 .abschluss .klein { margin-top: 1.25rem; font-size: .9375rem; }
 @media (max-width: 30rem) { .knopf { width: 100%; } }
 
-.buehne { position: relative; display: grid; grid-template-columns: repeat(3, 1fr); gap: .75rem; align-items: end; }
-.buehne figure { margin: 0; }
-.buehne .abzug { border-radius: .875rem; box-shadow: 0 1rem 2.5rem rgb(0 0 0 / .45); }
-.buehne figure:nth-child(2) .abzug { transform: translateY(-1.25rem); }
-.buehne figcaption { grid-column: 1 / -1; color: var(--text-2); font-size: .875rem; }
+.buehne { margin: 0; }
+.kacheln { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: .75rem; align-items: start; }
+.kachel .abzug { width: 100%; border: 1px solid var(--line-strong); border-radius: .875rem; box-shadow: 0 1rem 2.5rem rgb(0 0 0 / .45); }
+.kachel:nth-child(2) { transform: translateY(-1.25rem); }
+.kachel p { margin-top: .5rem; color: var(--text-2); font-size: .8125rem; line-height: 1.35; }
+.buehne figcaption { margin-top: 1rem; color: var(--text-2); font-size: .875rem; }
+
+/* Free tools on the home page and cards on index pages */
+.karten { display: grid; gap: 1rem; }
+@media (min-width: 48rem) { .karten { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (min-width: 64rem) { .karten-vier { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+.karten > li { padding: 1.5rem; border: 1px solid var(--line); border-radius: 1.25rem; background: var(--surface-1); }
+.karten h2, .karten h3 { font-size: 1.25rem; letter-spacing: -.015em; line-height: 1.25; }
+.karten h2 a, .karten h3 a { display: inline-flex; align-items: center; min-height: 2.75rem; color: var(--text); text-decoration-color: var(--accent-line); }
+.karten h2 a:hover, .karten h3 a:hover { color: var(--accent-text); }
+.karten p { margin-top: .375rem; color: var(--text-2); }
 
 /* Sections */
 .abschnitt { padding-block: var(--luft); border-top: 1px solid var(--line); }
@@ -154,7 +166,7 @@ mark { padding: 0 .25em; border-radius: .25rem; background: var(--warn); color: 
 
 /* 320 px and very narrow screens */
 @media (max-width: 22rem) {
-  .buehne { gap: .5rem; }
+  .kacheln { gap: .5rem; }
 }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { transition: none !important; animation: none !important; }
@@ -163,3 +175,147 @@ mark { padding: 0 .25em; border-radius: .25rem; background: var(--warn); color: 
   .status::before, .schritte li::before, .teilung li::before, .gewinn li::before { forced-color-adjust: none; }
   .knopf { border-color: LinkText; }
 }
+
+[hidden] { display: none !important; }
+
+/* Sub pages: price check, comparison, blog, templates */
+main.text { padding-block: clamp(2rem, 6vw, 4rem) var(--luft); }
+.seitenkopf { max-width: 46rem; }
+.seitenkopf h1, .artikel h1 { font-size: clamp(2rem, 1.3rem + 3.2vw, 3.25rem); letter-spacing: -.035em; line-height: 1.08; }
+.seitenkopf .lead { margin-top: 1.25rem; }
+.seitenkopf .klein, .klein { color: var(--text-2); font-size: .9375rem; }
+.seitenkopf .klein { margin-top: 1rem; }
+.zurueck { margin-bottom: 1rem; font-size: .9375rem; }
+.zurueck a { display: inline-flex; align-items: center; min-height: 2.75rem; }
+.zurueck a::before { content: "\2190"; margin-right: .375rem; }
+.text > .hinweis-box, .text > .pc, .text > .text-abschnitt, .text > .abschluss, .text > .vergleich-rahmen, .text > .karten, .text > .download, .text > .notiz { margin-top: clamp(2rem, 4vw, 3rem); }
+.text-abschnitt { max-width: 46rem; }
+.text-abschnitt h2, .artikel h2 { font-size: clamp(1.375rem, 1.1rem + 1.2vw, 1.875rem); letter-spacing: -.02em; }
+.text-abschnitt p, .text-abschnitt ul { margin-top: 1rem; color: var(--text-2); }
+.text-abschnitt strong, .artikel strong { color: var(--text); }
+.punkte { display: grid; gap: .625rem; }
+.punkte li { position: relative; padding-left: 1.5rem; color: var(--text-2); }
+.punkte li::before { content: ""; position: absolute; left: .125rem; top: .6em; width: .5rem; height: .5rem; border-radius: 50%; background: var(--accent); }
+
+/* Blog articles */
+.artikel { max-width: 46rem; }
+.artikel .meta { margin-top: 1rem; color: var(--text-2); font-size: .9375rem; }
+.artikel .einleitung { margin-top: 1.5rem; color: var(--text); font-size: clamp(1.0625rem, 1rem + .35vw, 1.25rem); }
+.artikel > .hinweis-box { margin-top: 1.5rem; }
+.artikel h2 { margin-top: 2.5rem; }
+.artikel > p, .artikel > ul { margin-top: 1rem; color: var(--text-2); }
+.artikel .punkte { margin-top: 1rem; }
+.quellen { display: grid; gap: .5rem; padding-left: 1.25rem; list-style: disc; color: var(--text-2); }
+.weiter { display: grid; gap: .25rem; }
+.weiter a { display: inline-flex; align-items: center; min-height: 2.75rem; }
+.artikel + .abschluss { margin-top: clamp(2.5rem, 5vw, 4rem); }
+
+/* Price check */
+.pc { max-width: 46rem; }
+.pc-ohne-js { padding: 1rem 1.25rem; border: 1px solid rgb(251 191 36 / .5); border-radius: 1rem; background: rgb(251 191 36 / .08); }
+.pc-form { display: grid; gap: 1.25rem; padding: clamp(1.25rem, 4vw, 2rem); border: 1px solid var(--accent-line); border-radius: 1.5rem; background: var(--surface-1); }
+.feld { display: grid; gap: .375rem; min-width: 0; margin: 0; padding: 0; border: 0; }
+.feld > label, .feld legend { padding: 0; font-weight: 650; }
+.optional { color: var(--text-2); font-weight: 450; }
+.feld input[type="text"], .feld select { width: 100%; min-height: 3rem; padding: .625rem .875rem; border: 1px solid var(--line-strong); border-radius: .75rem; background: var(--surface-2); color: var(--text); font: inherit; font-size: 1.0625rem; }
+.feld select { appearance: none; background-image: linear-gradient(45deg, transparent 50%, var(--text-2) 50%), linear-gradient(135deg, var(--text-2) 50%, transparent 50%); background-position: calc(100% - 1.25rem) 50%, calc(100% - .9rem) 50%; background-size: .375rem .375rem; background-repeat: no-repeat; padding-right: 2.5rem; }
+.feld input[aria-invalid="true"] { border-color: var(--warn); }
+.feld legend { margin-bottom: .375rem; }
+.wahl { display: flex; align-items: center; gap: .625rem; min-height: 2.75rem; cursor: pointer; }
+.wahl input { width: 1.25rem; height: 1.25rem; margin: 0; accent-color: var(--accent); }
+.feld-hilfe { color: var(--text-2); font-size: .9375rem; }
+.feld-fehler { color: var(--warn); font-size: .9375rem; font-weight: 600; }
+.pc-form .knopf { justify-self: start; cursor: pointer; font-family: inherit; }
+.pc-ergebnis { margin-top: 1.5rem; padding: clamp(1.25rem, 4vw, 2rem); border: 1px solid var(--line-strong); border-radius: 1.5rem; background: var(--surface-2); }
+.pc-titel { font-size: 1.5rem; }
+.pc-titel:focus { outline: none; }
+.pc-punkte { display: grid; gap: .75rem; margin-top: 1rem; }
+@media (min-width: 36rem) { .pc-punkte { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+.pc-punkt { display: grid; gap: .125rem; padding: 1rem; border: 1px solid var(--line-strong); border-radius: 1rem; background: var(--surface-1); }
+.pc-fair { border-color: var(--accent); }
+.pc-name { color: var(--text-2); font-size: .9375rem; font-weight: 650; }
+.pc-preis { font-size: 1.75rem; font-weight: 750; letter-spacing: -.02em; }
+.pc-gewinn { color: var(--accent-text); font-size: .9375rem; }
+.pc-warn { margin-top: 1rem; padding: .75rem 1rem; border-left: 3px solid var(--warn); color: var(--text); }
+.pc-wie { margin-top: 1rem; color: var(--text-2); font-size: .9375rem; }
+
+/* Comparison table */
+.vergleich { width: 100%; border-collapse: collapse; }
+.vergleich caption { text-align: left; color: var(--text-2); font-size: .9375rem; padding-bottom: .75rem; }
+.vergleich th, .vergleich td { padding: 1rem; border-top: 1px solid var(--line); text-align: left; vertical-align: top; }
+.vergleich thead th { color: var(--text); font-size: 1.0625rem; }
+.vergleich thead th:last-child { color: var(--accent-text); }
+.vergleich tbody th { width: 22%; color: var(--text); }
+.vergleich td { color: var(--text-2); }
+@media (max-width: 40rem) {
+  .vergleich thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+  .vergleich tr, .vergleich th, .vergleich td { display: block; width: auto !important; }
+  .vergleich tbody tr { padding-block: .75rem; border-top: 1px solid var(--line); }
+  .vergleich th, .vergleich td { padding: .375rem 0; border: 0; }
+  .vergleich td::before { content: attr(data-titel); display: block; color: var(--text); font-size: .875rem; font-weight: 650; }
+}
+
+/* Printable templates: a white sheet on screen, the only thing that is printed */
+.download { max-width: 46rem; }
+.blatt { max-width: 52rem; margin-top: clamp(2rem, 4vw, 3rem); padding: clamp(1rem, 4vw, 2.5rem); border-radius: 1rem; background: #fff; color: #111; color-scheme: light; }
+.blatt h2 { font-size: 1.75rem; color: #111; }
+.blatt h3 { margin-top: 1.5rem; font-size: 1.125rem; color: #111; }
+.blatt-hinweis { margin-top: .5rem; color: #333; }
+.blatt-fuss { margin-top: .75rem; color: #444; font-size: .8125rem; }
+.blatt-marke { margin-top: 1rem; color: #555; font-size: .75rem; text-align: right; }
+.rollbar { margin-top: 1rem; overflow-x: auto; }
+.rollbar:focus-visible { outline-offset: 2px; }
+.formular { width: 100%; min-width: 34rem; border-collapse: collapse; font-size: .875rem; }
+.formular caption { padding-bottom: .375rem; color: #333; font-size: .8125rem; text-align: left; }
+.formular th, .formular td { height: 2rem; padding: .25rem .375rem; border: 1px solid #888; text-align: left; vertical-align: bottom; }
+.formular thead th { background: #eee; font-size: .8125rem; line-height: 1.2; vertical-align: bottom; }
+.formular .breit { width: 28%; }
+.formular .nr { width: 2.75rem; color: #555; font-weight: 600; }
+.haken { display: grid; gap: .375rem; margin-top: .625rem; }
+.haken li { position: relative; padding-left: 1.75rem; color: #222; }
+.haken li::before { content: ""; position: absolute; left: 0; top: .2em; width: 1.05em; height: 1.05em; border: 1.5px solid #333; border-radius: .2em; }
+.spalten { display: grid; gap: 0 2rem; }
+@media (min-width: 48rem) { .spalten { grid-template-columns: 1fr 1fr; } }
+.felder { display: grid; gap: .5rem; margin-top: 1rem; }
+@media (min-width: 40rem) { .felder { grid-template-columns: 1fr 2fr; } }
+.felder p, .blatt-fragen { color: #222; }
+.blatt-fragen { margin-top: .5rem; line-height: 2.4; }
+.linie { display: inline-block; width: 8rem; max-width: 100%; border-bottom: 1px solid #555; vertical-align: bottom; }
+.linie.lang { width: 16rem; }
+.vorlage-seite .notiz a, .notiz a { white-space: normal; }
+
+@media print {
+  @page { size: A4; margin: 12mm; }
+  :root { color-scheme: light; }
+  html, body { background: #fff !important; color: #000 !important; }
+  body { font-size: 10.5pt; line-height: 1.4; }
+  .kopf, .fuss, .sprung, .nicht-drucken, .abschluss, .pc-form, .download { display: none !important; }
+  main.text { padding: 0; max-width: none; }
+  a { color: #000; }
+  .seitenkopf h1, .artikel h1 { font-size: 20pt; }
+  .text-abschnitt p, .text-abschnitt li, .artikel p, .artikel li, .punkte li, .lead, .klein { color: #000 !important; }
+  .hinweis-box { background: none; border-color: #999; }
+  .blatt { max-width: none; margin: 0; padding: 0; border-radius: 0; break-inside: auto; }
+  .blatt h2 { font-size: 17pt; }
+  .blatt h3 { margin-top: 4mm; font-size: 11.5pt; }
+  .rollbar { overflow: visible; margin-top: 3mm; }
+  .formular { min-width: 0; font-size: 8.5pt; }
+  .formular th, .formular td { height: 7.5mm; padding: 0 1.5mm; border-color: #666; }
+  .formular-dt-tab th, .formular-dt-tab td { height: 6.1mm; }
+  .formular-pt-tab th, .formular-pt-tab td { height: 8.5mm; }
+  .formular tr { break-inside: avoid; }
+  .spalten { grid-template-columns: 1fr 1fr; }
+  .felder { grid-template-columns: 1fr 2fr; margin-top: 2mm; }
+  .blatt-fragen { line-height: 2.1; }
+  .haken { gap: 1.5mm; }
+  .druck-paket .blatt { break-after: page; }
+  .druck-paket .blatt:last-child { break-after: auto; }
+  .deckblatt { padding-top: 40mm !important; }
+  .deck-marke { display: inline-block; padding: 2mm 4mm; border-radius: 2mm; background: #3ddc97; color: #03140c; font-weight: 800; font-size: 14pt; }
+  .deckblatt h1 { margin: 8mm 0 6mm; font-size: 26pt; line-height: 1.1; }
+  .deckblatt p { margin-top: 4mm; }
+  .deck-liste { margin-top: 4mm; padding-left: 6mm; list-style: decimal; }
+  .deck-liste li { margin-top: 2.5mm; }
+  .deck-klein { margin-top: 30mm !important; color: #444; font-size: 9pt; }
+}
+.quellen a { display: inline-block; padding-block: .2rem; }

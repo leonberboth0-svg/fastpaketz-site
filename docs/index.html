@@ -2,6 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'none'; style-src 'self'; img-src 'self'; font-src 'none'; connect-src 'none'; media-src 'none'; object-src 'none'; frame-src 'none'; worker-src 'none'; manifest-src 'self'; base-uri 'self'; form-action 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>FastPaketz: Photos in. Listing out. (Coming soon)</title>
 <meta name="description" content="FastPaketz is a tool in development for people who sell second-hand clothes online: add photos and a few details, get a ready-to-copy listing. Not available yet.">
@@ -58,11 +59,14 @@
         <p>The app is being built in German first. More languages will follow.</p>
       </div>
     </div>
-    <div class="buehne">
-      <figure><img class="abzug" src="img/beispiel-jeansjacke.webp" width="420" height="525" alt="Drawing of a denim jacket on a wooden background"></figure>
-      <figure><img class="abzug" src="img/beispiel-regenjacke.webp" width="420" height="525" alt="Drawing of a rain jacket"></figure>
-      <figure><img class="abzug" src="img/beispiel-pullover.webp" width="420" height="525" alt="Drawing of a jumper"></figure>
-    </div>
+    <figure class="buehne">
+      <div class="kacheln">
+        <div class="kachel"><img class="abzug" src="img/app-preisschild.webp" width="390" height="488" alt="FastPaketz app, price step: an orange price tag shows Bold, 24 euros, 12 euros profit, below it Fair 20 euros and Sell fast 16 euros."><p>Drag the price tag: Sell fast, Fair or Bold</p></div>
+        <div class="kachel"><img class="abzug" src="img/app-foto-original.webp" width="390" height="488" alt="FastPaketz app, photo step: the unedited original photo of a black example T-shirt is selected."><p>Original photo, preselected for Vinted</p></div>
+        <div class="kachel"><img class="abzug" src="img/app-foto-holz.webp" width="390" height="488" alt="The same example T-shirt as an optional photo version on a wooden background."><p>Optional: new background, marked as edited, not for Vinted</p></div>
+      </div>
+      <figcaption>Development version, example items. Interface in German for now.</figcaption>
+    </figure>
   </div>
 </section>
 
@@ -86,6 +90,21 @@
         <p>A packing list shows what still has to go out and where it is stored. Afterwards you see what is left after purchase price and packaging.</p>
       </li>
     </ol>
+  </div>
+</section>
+
+<section class="abschnitt" id="free" aria-labelledby="free-titel">
+  <div class="breite">
+    <div class="abschnitt-kopf">
+      <h2 id="free-titel">Free to use today</h2>
+      <p>The app isn't ready yet. These are, and they cost nothing.</p>
+    </div>
+    <ul class="karten karten-vier">
+      <li><h3><a href="price-check.html">Price check</a></h3><p>Three price suggestions from what you paid, with your profit. Runs only in your browser.</p></li>
+      <li><h3><a href="templates/">Free templates</a></h3><p>Packing list, price table, photo checklist and 30-day sheet. Also as a PDF starter pack.</p></li>
+      <li><h3><a href="blog/">Blog</a></h3><p>What sells on Vinted, how to find your price, and DAC7 explained.</p></li>
+      <li><h3><a href="vs-writing-it-yourself.html">FastPaketz vs. writing it yourself</a></h3><p>An honest comparison, without made-up numbers.</p></li>
+    </ul>
   </div>
 </section>
 
@@ -208,8 +227,12 @@
 
 <footer class="fuss">
   <div class="breite">
-    <nav aria-label="Legal">
+    <nav aria-label="More from FastPaketz">
       <ul>
+        <li><a href="price-check.html">Price check</a></li>
+        <li><a href="vs-writing-it-yourself.html">FastPaketz vs. writing it yourself</a></li>
+        <li><a href="blog/">Blog</a></li>
+        <li><a href="templates/">Free templates</a></li>
         <li><a href="legal-notice.html">Legal notice</a></li>
         <li><a href="privacy.html">Privacy policy</a></li>
         <li><a href="de/" hreflang="de" lang="de">Deutsch</a></li>

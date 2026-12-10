@@ -1,0 +1,129 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self'; font-src 'none'; connect-src 'none'; media-src 'none'; object-src 'none'; frame-src 'none'; worker-src 'none'; manifest-src 'self'; base-uri 'self'; form-action 'none'">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kostenloser Preis-Check für gebrauchte Kleidung · FastPaketz</title>
+<meta name="description" content="Einkaufspreis und Zustand eingeben, drei Preisvorschläge bekommen (Schnell weg, Fair, Mutig) mit deinem Gewinn. Kostenlos, rechnet nur in deinem Browser, nichts wird gespeichert.">
+<meta name="theme-color" content="#0a0a0c">
+<link rel="canonical" href="https://fastpaketz.com/de/preis-check.html">
+<link rel="alternate" hreflang="en" href="https://fastpaketz.com/price-check.html">
+<link rel="alternate" hreflang="de" href="https://fastpaketz.com/de/preis-check.html">
+<link rel="alternate" hreflang="x-default" href="https://fastpaketz.com/price-check.html">
+<link rel="icon" href="../favicon.ico" sizes="any">
+<link rel="icon" href="../img/favicon-32.png" type="image/png" sizes="32x32">
+<link rel="apple-touch-icon" href="../apple-touch-icon.png">
+<link rel="stylesheet" href="../style.css">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="FastPaketz">
+<meta property="og:title" content="Kostenloser Preis-Check für gebrauchte Kleidung · FastPaketz">
+<meta property="og:description" content="Einkaufspreis und Zustand eingeben, drei Preisvorschläge bekommen (Schnell weg, Fair, Mutig) mit deinem Gewinn. Kostenlos, rechnet nur in deinem Browser, nichts wird gespeichert.">
+<meta property="og:url" content="https://fastpaketz.com/de/preis-check.html">
+<meta property="og:image" content="https://fastpaketz.com/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="FastPaketz-Logo mit den Worten: Fotos rein. Inserat raus. Bald verfügbar.">
+<meta property="og:locale" content="de_DE">
+<meta property="og:locale:alternate" content="en_GB">
+<meta name="twitter:card" content="summary_large_image">
+<script type="module" src="../js/preis-check.js"></script>
+</head>
+<body>
+<a class="sprung" href="#inhalt">Zum Inhalt springen</a>
+<header class="kopf">
+  <div class="breite">
+    <a class="marke" href="./"><img src="../img/fp-192.png" width="32" height="32" alt="">FastPaketz</a>
+    <a class="sprache" href="../price-check.html" hreflang="en" lang="en"><span aria-hidden="true">EN</span> English</a>
+  </div>
+</header>
+
+<main id="inhalt" class="breite text">
+<div class="seitenkopf">
+  <p class="status">Kostenlos · rechnet nur in deinem Browser</p>
+  <h1>Preis-Check: Wie viel kannst du für dein Teil verlangen?</h1>
+  <p class="lead">Gib ein, was du bezahlt hast und in welchem Zustand das Teil ist. Du bekommst drei Vorschläge von „Schnell weg“ bis „Mutig“ und siehst, was dir übrig bleibt. Es ist dieselbe Rechnung wie in der FastPaketz-App, die gerade entsteht.</p>
+</div>
+<div class="hinweis-box" role="note">
+  <p><strong>Das ist ein Vorschlag, keine Bewertung.</strong> Er nutzt nur, was du bezahlt hast, den Zustand, die Art des Teils und, wenn du ihn einträgst, den Neupreis. Marke, Größe und was ähnliche Teile gerade bringen, kennt er nicht. Schau dir verkaufte Teile wie deins an, bevor du den Preis festlegst. Du entscheidest.</p>
+</div>
+
+<div class="pc">
+  <p id="pc-ohne-js" class="pc-ohne-js">Der Preis-Check braucht JavaScript, und das scheint ausgeschaltet zu sein. Sonst nutzt nichts auf dieser Website JavaScript. <a href="#so-gerechnet">Wie der Vorschlag entsteht</a>, steht unten, du kannst ihn also auch selbst ausrechnen.</p>
+  <form id="pc-form" class="pc-form" hidden novalidate>
+    <div class="feld">
+      <label for="pc-bezahlt">Was hast du bezahlt? (€)</label>
+      <input id="pc-bezahlt" name="bezahlt" type="text" inputmode="decimal" autocomplete="off" spellcheck="false" aria-describedby="pc-bezahlt-hilfe pc-bezahlt-fehler">
+      <p id="pc-bezahlt-hilfe" class="feld-hilfe">Zum Beispiel 12 oder 12,50. Bei einem Geschenk 0.</p>
+      <p id="pc-bezahlt-fehler" class="feld-fehler" hidden></p>
+    </div>
+    <fieldset class="feld">
+      <legend>Woher hast du es?</legend>
+      <label class="wahl"><input type="radio" name="herkunft" value="weiterverkauf" checked> Zum Weiterverkaufen gekauft</label>
+      <label class="wahl"><input type="radio" name="herkunft" value="selbst"> Selbst getragen</label>
+    </fieldset>
+    <div class="feld">
+      <label for="pc-zustand">Zustand</label>
+      <select id="pc-zustand" name="zustand"></select>
+    </div>
+    <div class="feld">
+      <label for="pc-art">Art des Teils <span class="optional">(freiwillig)</span></label>
+      <select id="pc-art" name="art"><option value="">Keine Angabe</option></select>
+    </div>
+    <div class="feld">
+      <label for="pc-neu">Neupreis (€) <span class="optional">(freiwillig)</span></label>
+      <input id="pc-neu" name="neu" type="text" inputmode="decimal" autocomplete="off" spellcheck="false" aria-describedby="pc-neu-hilfe pc-neu-fehler">
+      <p id="pc-neu-hilfe" class="feld-hilfe">Nötig bei Geschenken. Wenn du ihn einträgst, bleibt der Vorschlag unter dem Neupreis.</p>
+      <p id="pc-neu-fehler" class="feld-fehler" hidden></p>
+    </div>
+    <button class="knopf" type="submit">Vorschläge zeigen</button>
+  </form>
+  <div id="pc-ergebnis" class="pc-ergebnis" aria-live="polite" hidden></div>
+</div>
+
+<section class="text-abschnitt" id="so-gerechnet" aria-labelledby="so-titel">
+  <h2 id="so-titel">So entsteht der Vorschlag</h2>
+  <p>Keine Zauberei und keine Marktdaten, nur ein paar feste Regeln. Es sind die Startannahmen der App, sie können sich noch ändern.</p>
+  <ul class="punkte">
+    <li><strong>Zum Weiterverkaufen gekauft:</strong> dein Einkaufspreis plus ein Aufschlag. Bei billigen Teilen ist er höher, bei teuren niedriger: etwa 90&nbsp;% bei 5&nbsp;€, 57&nbsp;% bei 20&nbsp;€, 42&nbsp;% bei 50&nbsp;€ und 34&nbsp;% bei 100&nbsp;€. Nie unter 12&nbsp;% oder über 100&nbsp;%, und mindestens 2&nbsp;€. Der Zustand zählt nur, wenn du auch den Neupreis einträgst.</li>
+    <li><strong>Selbst getragen:</strong> ein Anteil deines Kaufpreises, je nach Zustand: neu mit Etikett 80&nbsp;%, neu ohne Etikett 70&nbsp;%, sehr gut 55&nbsp;%, gut 42&nbsp;%, zufriedenstellend 28&nbsp;%. Nie mehr, als du bezahlt hast.</li>
+    <li><strong>Geschenk (0 € bezahlt):</strong> derselbe Anteil, aber vom Neupreis.</li>
+    <li><strong>Mit Neupreis:</strong> „Fair“ ist bei diesem Anteil des Neupreises gedeckelt, und kein Vorschlag liegt über dem Neupreis.</li>
+    <li><strong>Schnell weg und Mutig</strong> liegen unter und über „Fair“: bei T-Shirts und Accessoires je 15&nbsp;%, bei Jacken, Schuhen, Taschen und Kleidern 20&nbsp;% darunter und 28&nbsp;% darüber, bei allem anderen 18&nbsp;% darunter und 22&nbsp;% darüber. Wenn du zum Weiterverkaufen gekauft hast, fällt „Schnell weg“ nicht unter deinen Einkaufspreis, solange „Fair“ darüber liegt.</li>
+    <li><strong>Runden:</strong> unter 10&nbsp;€ auf 50 Cent, unter 60&nbsp;€ auf ganze Euro, unter 150&nbsp;€ auf 5&nbsp;€, darüber auf 10&nbsp;€. Nie unter 1&nbsp;€.</li>
+    <li><strong>Gewinn</strong> ist der Preis minus dein Einkaufspreis. Gebühren, Versand und Verpackung sind nicht abgezogen.</li>
+  </ul>
+  <p>Zwei Beispiele: Ein Pullover, für 8&nbsp;€ zum Weiterverkaufen gekauft, ergibt 11&nbsp;€, 14&nbsp;€ und 17&nbsp;€. Eine selbst getragene Jacke, die 60&nbsp;€ gekostet hat, in gutem Zustand ergibt 20&nbsp;€, 25&nbsp;€ und 32&nbsp;€. So viel von deinen 60&nbsp;€ kommt zurück.</p>
+</section>
+
+<section class="text-abschnitt" aria-labelledby="daten-titel">
+  <h2 id="daten-titel">Nichts verlässt deinen Browser</h2>
+  <p>Gerechnet wird auf deinem Gerät. Was du eintippst, wird nirgends hingeschickt und nicht gespeichert, es gibt keine Cookies und nichts landet in der Adresszeile. Das Skript kommt nur von dieser Website, und du kannst es lesen: <a href="../js/preis-kern.js">preis-kern.js</a> (die Rechnung) und <a href="../js/preis-check.js">preis-check.js</a> (die Seite).</p>
+</section>
+
+<div class="abschluss">
+  <h2>Das Ganze direkt im Inserat, mit Titel und Beschreibung?</h2>
+  <p>Dafür entsteht FastPaketz. Es ist noch nicht verfügbar. Trag dich auf die Warteliste ein, dann schreiben wir dir einmal, sobald es losgeht. Die ersten 100 können es einen Monat kostenlos testen.</p>
+  <a class="knopf" href="./#warteliste">Auf die Warteliste</a>
+  <p class="klein">Mehr dazu: <a href="blog/preis-finden.html">Den richtigen Preis finden</a> · <a href="vorlagen/preistabelle.html">Kostenlose Preistabelle</a></p>
+</div>
+</main>
+
+<footer class="fuss">
+  <div class="breite">
+    <nav aria-label="Mehr von FastPaketz">
+      <ul>
+        <li><a href="preis-check.html" aria-current="page">Preis-Check</a></li>
+        <li><a href="vergleich-selbst-schreiben.html">FastPaketz oder selbst schreiben</a></li>
+        <li><a href="blog/">Blog</a></li>
+        <li><a href="vorlagen/">Kostenlose Vorlagen</a></li>
+        <li><a href="impressum.html">Impressum</a></li>
+        <li><a href="datenschutz.html">Datenschutz</a></li>
+        <li><a href="../price-check.html" hreflang="en" lang="en">English</a></li>
+      </ul>
+    </nav>
+    <p>FastPaketz ist nicht mit Vinted verbunden. „Vinted“ ist eine Marke ihrer Inhaber und wird hier nur genannt, um zu erklären, wofür FastPaketz gedacht ist.</p>
+  </div>
+</footer>
+</body>
+</html>
