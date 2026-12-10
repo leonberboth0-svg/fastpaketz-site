@@ -206,11 +206,12 @@ main + .fuss, .seite-start .fuss { margin-top: 0; }
 .fluss-unten .bildnotiz { margin-top: 0; }
 @media (min-width: 64rem) { .einstieg-raster { grid-template-columns: 1fr 1fr; gap: var(--a5); } }
 @media (max-width: 63.99rem) {
-  /* Handy/Tablet: Beispiel direkt unter die Überschrift, damit ein Stück Inserat über der Falz liegt */
+  /* Handy/Tablet: erst Überschrift und Satz „für wen, was“, dann das Beispiel, danach Knopf und Vorteile.
+     So steht auf dem ersten Bildschirm, was es ist, und ein Stück Inserat liegt trotzdem über der Falz. */
   .einstieg-raster { gap: var(--a3); justify-items: start; }
   .einstieg-text { display: contents; }
   .fluss { order: 4; width: 100%; max-width: 34rem; margin-bottom: var(--a1); }
-  .einstieg-text > :nth-child(n+4) { order: 5; }
+  .einstieg-text > :nth-child(n+5) { order: 5; }
 }
 @media (max-width: 40rem) {
   .fluss-foto { grid-column: 1 / span 7; }

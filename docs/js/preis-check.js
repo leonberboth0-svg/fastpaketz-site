@@ -33,7 +33,7 @@ const T = DE ? {
 } : {
   zustand: { 'Neu mit Etikett': 'New with tags', 'Neu ohne Etikett': 'New without tags', 'Sehr gut': 'Very good', Gut: 'Good', Zufriedenstellend: 'Satisfactory' },
   art: { 'T-Shirt': 'T-shirt', Pullover: 'Jumper', Hoodie: 'Hoodie', Jacke: 'Jacket', Jeans: 'Jeans', Hose: 'Trousers', Kleid: 'Dress', Rock: 'Skirt', Schuhe: 'Shoes', Tasche: 'Bag', Accessoire: 'Accessory' },
-  punkte: { schnell: 'Sell fast', fair: 'Fair', mutig: 'Bold' },
+  punkte: { schnell: 'Quick sale', fair: 'Fair', mutig: 'Bold' },
   titel: 'Your suggestion',
   gewinn: (c) => (c >= 0 ? `${euro(c)} profit` : `${euro(-c)} loss`),
   zurueck: (c, b) => `${euro(c)} of ${euro(b)} back`,
@@ -55,7 +55,7 @@ const T = DE ? {
     else if (g.herkunft === 'selbst' && g.bezahltCent > 0) teile.push(`worn yourself, so in “${z}” condition ${pz(v.anteil)} of ${euro(g.neupreisCent !== null ? Math.min(g.bezahltCent, g.neupreisCent) : g.bezahltCent)}`);
     else teile.push(`a gift, so ${pz(v.anteil)} of the ${euro(g.neupreisCent)} retail price in “${z}” condition`);
     if (v.gedeckelt) teile.push(g.herkunft === 'selbst' && g.neupreisCent === null ? 'at most what you paid' : `capped at ${pz(v.anteil)} of the retail price or what you paid`);
-    return `How it was worked out: ${teile.join(', ')}. “Sell fast” and “Bold” sit a little below and above, depending on the type of item.`;
+    return `How it was worked out: ${teile.join(', ')}. “Quick sale” and “Bold” sit a little below and above, depending on the type of item.`;
   },
 };
 
