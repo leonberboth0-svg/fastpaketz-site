@@ -110,6 +110,19 @@ strong { font-weight: 650; }
 .fuss-klein { margin-top: var(--a4); padding-top: var(--a3); border-top: 1px solid var(--linie); font-size: .875rem; }
 .fuss-klein p + p { margin-top: .4rem; }
 @media (min-width: 52rem) { .fuss-raster { grid-template-columns: 1fr 2fr; } }
+/* Soziale Netzwerke (Fuß jeder Seite, Warteliste-Abschluss der Startseiten) */
+.socials { margin-top: var(--a3); }
+.socials > p { margin: 0 0 .5rem; font-size: .875rem; font-weight: 650; }
+.socials ul { display: flex; flex-wrap: wrap; gap: .6rem; margin: 0; padding: 0; list-style: none; }
+.socials a { display: inline-flex; align-items: center; gap: .55rem; min-height: 2.75rem; padding-inline: 1rem 1.15rem; border: 1px solid currentColor; border-radius: 999px; font-weight: 650; text-decoration: none; transition: background-color .2s, color .2s, transform .2s; }
+.socials svg { flex: none; }
+.fuss .socials > p { color: var(--tinte); }
+.fuss .socials a { border-color: var(--linie); background: var(--grund); }
+.fuss .socials a:hover { background: var(--dunkel); border-color: var(--dunkel); color: var(--mint); text-decoration: none; transform: translateY(-2px); }
+.wl-kopf .socials > p { color: var(--auf-dunkel); }
+.wl.dunkel .wl-kopf .socials a { border-color: rgb(255 255 255 / .28); color: var(--auf-dunkel); }
+.wl.dunkel .wl-kopf .socials a:hover { background: var(--mint); border-color: var(--mint); color: var(--auf-mint); transform: translateY(-2px); }
+@media (prefers-reduced-motion: reduce) { .socials a { transition: none; } .socials a:hover { transform: none !important; } }
 main + .fuss, .seite-start .fuss { margin-top: 0; }
 
 /* ---------- Bausteine ---------- */
