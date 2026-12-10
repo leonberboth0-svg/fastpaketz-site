@@ -61,6 +61,21 @@ h1 .zwei { color: var(--accent-text); }
 .hinweis-box { max-width: 38rem; margin-top: 1.75rem; padding: 1rem 1.25rem; border: 1px solid var(--line-strong); border-radius: 1rem; background: var(--surface-1); }
 .hinweis-box p + p { margin-top: .5rem; }
 .hinweis-box strong { color: var(--text); }
+.gewinn { display: grid; gap: .375rem; margin-block: .625rem .75rem; }
+.gewinn li { position: relative; padding-left: 1.5rem; color: var(--text-2); }
+.gewinn li::before { content: ""; position: absolute; left: .125rem; top: .6em; width: .5rem; height: .5rem; border-radius: 50%; background: var(--accent); }
+
+/* Waitlist: a mailto link styled as the main button (no form, no JavaScript) */
+.warteliste { display: flex; flex-wrap: wrap; align-items: center; gap: .75rem 1.25rem; max-width: 38rem; margin-top: 1.75rem; }
+.knopf { display: inline-flex; align-items: center; justify-content: center; min-height: 3.25rem; padding: .75rem 1.75rem; border: 2px solid transparent; border-radius: .875rem; background: var(--accent); color: var(--on-accent); font-size: 1.0625rem; font-weight: 700; line-height: 1.2; text-align: center; text-decoration: none; box-shadow: 0 .5rem 1.5rem rgb(61 220 151 / .22); }
+.knopf:hover { background: var(--accent-text); }
+.knopf-hinweis { flex: 1 1 14rem; color: var(--text-2); font-size: .9375rem; line-height: 1.45; }
+.abschluss { max-width: 44rem; padding: clamp(1.5rem, 4vw, 2.5rem); border: 1px solid var(--accent-line); border-radius: 1.5rem; background: var(--surface-1); }
+.abschluss > p { margin-top: 1rem; color: var(--text-2); }
+.abschluss .knopf { margin-top: 1.5rem; }
+.abschluss .klein { margin-top: 1.25rem; font-size: .9375rem; }
+@media (max-width: 30rem) { .knopf { width: 100%; } }
+
 .buehne { position: relative; display: grid; grid-template-columns: repeat(3, 1fr); gap: .75rem; align-items: end; }
 .buehne figure { margin: 0; }
 .buehne .abzug { border-radius: .875rem; box-shadow: 0 1rem 2.5rem rgb(0 0 0 / .45); }
@@ -145,5 +160,6 @@ mark { padding: 0 .25em; border-radius: .25rem; background: var(--warn); color: 
   *, *::before, *::after { transition: none !important; animation: none !important; }
 }
 @media (forced-colors: active) {
-  .status::before, .schritte li::before, .teilung li::before { forced-color-adjust: none; }
+  .status::before, .schritte li::before, .teilung li::before, .gewinn li::before { forced-color-adjust: none; }
+  .knopf { border-color: LinkText; }
 }
