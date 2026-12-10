@@ -319,3 +319,43 @@ main.text { padding-block: clamp(2rem, 6vw, 4rem) var(--luft); }
   .deck-klein { margin-top: 30mm !important; color: #444; font-size: 9pt; }
 }
 .quellen a { display: inline-block; padding-block: .2rem; }
+
+/* Main menu in the header (all pages). Below 48rem it moves to its own row. */
+.menue ul { display: flex; flex-wrap: wrap; gap: 0 1.25rem; }
+.menue a { display: inline-flex; align-items: center; min-height: 2.75rem; color: var(--text); font-size: .9375rem; font-weight: 600; text-decoration: none; }
+.menue a:hover, .menue a[aria-current="page"] { color: var(--accent-text); text-decoration: underline; }
+@media (max-width: 47.99rem) {
+  html { scroll-padding-top: 8rem; }
+  .kopf .breite { flex-wrap: wrap; row-gap: 0; }
+  .menue { order: 3; width: 100%; border-top: 1px solid var(--line); }
+}
+
+/* Demo video (start page) */
+.telefon video { display: block; width: 100%; height: auto; aspect-ratio: 9 / 16; border-radius: 1.75rem; background: #000; }
+.demo-schritte { display: grid; gap: .75rem; margin-top: 1.75rem; counter-reset: schritt; }
+.demo-schritte li { display: grid; grid-template-columns: 2rem 1fr; gap: .75rem; align-items: start; color: var(--text-2); counter-increment: schritt; }
+.demo-schritte li::before { content: counter(schritt); display: grid; place-items: center; width: 2rem; height: 2rem; border-radius: 50%; background: var(--accent-soft); color: var(--accent-text); font-weight: 700; font-size: .9375rem; }
+
+/* Before / after (start page) */
+.vn-liste { display: grid; gap: 1.5rem; margin-top: 2rem; }
+@media (min-width: 72rem) { .vn-liste { grid-template-columns: 1fr 1fr; } }
+.vn { padding: clamp(1rem, 3vw, 1.5rem); border: 1px solid var(--line); border-radius: 1.25rem; background: var(--surface-1); }
+.vn h3 { margin-bottom: 1rem; }
+.vn-foto img { width: min(100%, 15rem); border-radius: 1rem; }
+.vn-foto figcaption { margin-top: .5rem; color: var(--text-2); font-size: .8125rem; }
+.vn-paar { display: grid; gap: .75rem; margin-top: 1rem; }
+@media (min-width: 36rem) { .vn-paar { grid-template-columns: 1fr 1fr; } }
+.vn-karte { display: flex; flex-direction: column; padding: 1rem; border: 1px solid var(--line-strong); border-radius: 1rem; background: var(--surface-2); }
+.vn-karte.nachher { border-color: var(--accent-line); }
+.vn-etikett { align-self: flex-start; margin-bottom: .5rem; padding: .125rem .625rem; border-radius: .5rem; background: rgb(255 255 255 / .1); font-size: .8125rem; font-weight: 700; }
+.nachher .vn-etikett { background: var(--accent); color: var(--on-accent); }
+.vn-karte dt { margin-top: .5rem; color: var(--text-2); font-size: .8125rem; font-weight: 600; }
+.vn-karte dd { white-space: pre-line; font-size: .9375rem; line-height: 1.5; }
+.vn-karte dd.vn-titel { font-weight: 700; }
+.vn-karte dd small { color: var(--text-2); font-weight: 450; }
+.vn-fazit { margin-top: auto; padding-top: .75rem; color: var(--text-2); font-size: .875rem; }
+@media (forced-colors: active) {
+  .demo-schritte li::before { forced-color-adjust: none; }
+  .vn-etikett { border: 1px solid CanvasText; }
+}
+@media print { .demo-schritte, #demo figure { break-inside: avoid; } }

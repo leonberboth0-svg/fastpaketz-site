@@ -2,7 +2,7 @@
 <html lang="de">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'none'; style-src 'self'; img-src 'self'; font-src 'none'; connect-src 'none'; media-src 'none'; object-src 'none'; frame-src 'none'; worker-src 'none'; manifest-src 'self'; base-uri 'self'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'none'; style-src 'self'; img-src 'self'; font-src 'none'; connect-src 'none'; media-src 'self'; object-src 'none'; frame-src 'none'; worker-src 'none'; manifest-src 'self'; base-uri 'self'; form-action 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>FastPaketz: Fotos rein. Inserat raus. (Bald verfügbar)</title>
 <meta name="description" content="FastPaketz ist ein Werkzeug in Entwicklung für Leute, die gebrauchte Kleidung online verkaufen: Fotos und ein paar Angaben rein, fertiger Inseratstext raus. Noch nicht verfügbar.">
@@ -33,6 +33,7 @@
 <header class="kopf">
   <div class="breite">
     <a class="marke" href="./"><img src="../img/fp-192.png" width="32" height="32" alt="">FastPaketz</a>
+    <nav class="menue" aria-label="Hauptmenü"><ul><li><a href="preis-check.html">Preis-Check</a></li><li><a href="vorlagen/">Vorlagen</a></li><li><a href="blog/">Blog</a></li></ul></nav>
     <a class="sprache" href="../" hreflang="en" lang="en"><span aria-hidden="true">EN</span> English</a>
   </div>
 </header>
@@ -70,6 +71,35 @@
   </div>
 </section>
 
+<section class="abschnitt gestreift" id="demo" aria-labelledby="demo-titel">
+  <div class="breite">
+    <div class="vorschau">
+      <div>
+        <div class="abschnitt-kopf">
+          <h2 id="demo-titel">In 20 Sekunden gezeigt</h2>
+          <p>Eine echte Bildschirmaufnahme der Entwicklungsversion: ein Teil, vom Foto bis zum fertigen Inserat. Das Video hat keinen Ton und startet erst, wenn du es abspielst. Die Wartezeit des Bots ist schneller gezeigt, um wie viel, steht im Bild.</p>
+        </div>
+        <ol class="demo-schritte" id="demo-ablauf">
+          <li>Fotos von einem Teil auswählen.</li>
+          <li>Sagen, was du bezahlt hast und wie gut es noch ist.</li>
+          <li>Am Preisschild ziehen: Schnell weg, Fair oder Mutig.</li>
+          <li>Angaben antippen: Art, Größe, Farbe, Mängel.</li>
+          <li>Der Bot schreibt Titel und Text. Du kopierst sie und stellst das Teil selbst ein.</li>
+        </ol>
+      </div>
+      <figure>
+        <div class="telefon"><video controls preload="none" playsinline width="540" height="960" poster="../video/fastpaketz-demo-poster.jpg" aria-describedby="demo-ablauf">
+          <source src="../video/fastpaketz-demo.mp4" type="video/mp4">
+          <track kind="subtitles" src="../video/demo-de.vtt" srclang="de" label="Deutsch" default>
+          <track kind="subtitles" src="../video/demo-en.vtt" srclang="en" label="English">
+          <p>Dein Browser kann dieses Video nicht abspielen. <a href="../video/fastpaketz-demo.mp4">Demo herunterladen (MP4, 1,2 MB)</a>.</p>
+        </video></div>
+        <figcaption>Entwicklungsversion, Beispielteil, am Rechner erzeugtes Beispielfoto. Schilder im Video englisch, Untertitel deutsch.</figcaption>
+      </figure>
+    </div>
+  </div>
+</section>
+
 <section class="abschnitt" id="ablauf" aria-labelledby="ablauf-titel">
   <div class="breite">
     <div class="abschnitt-kopf">
@@ -90,6 +120,82 @@
         <p>Die Packliste zeigt, was noch raus muss und wo es liegt. Danach siehst du, was nach Einkauf und Verpackung übrig bleibt.</p>
       </li>
     </ol>
+  </div>
+</section>
+
+<section class="abschnitt gestreift" id="vorher-nachher" aria-labelledby="vn-titel">
+  <div class="breite">
+    <div class="abschnitt-kopf">
+      <h2 id="vn-titel">Gleiches Foto, besseres Inserat</h2>
+      <p>Links: ein schnelles Inserat, das wir uns als Beispiel ausgedacht haben. Rechts: was der FastPaketz-Bot aus demselben Foto und ein paar angetippten Angaben geschrieben hat.</p>
+    </div>
+    <div class="vn-liste">
+      <article class="vn" aria-labelledby="vn-pulli">
+        <h3 id="vn-pulli">Grüner Pullover, für 12 € gekauft</h3>
+        <figure class="vn-foto"><img src="../img/vn-pulli.webp" width="480" height="480" loading="lazy" alt="Beispielfoto: ein grüner Strickpullover liegt flach auf einer graubraunen Fläche."><figcaption>Am Rechner erzeugtes Beispielfoto, unbearbeitet.</figcaption></figure>
+        <div class="vn-paar">
+          <div class="vn-karte">
+            <p class="vn-etikett">Vorher: schnelles Inserat (ausgedachtes Beispiel)</p>
+            <dl>
+              <dt>Titel</dt><dd class="vn-titel">Pulli grün</dd>
+              <dt>Beschreibung</dt><dd>Bei Fragen melden</dd>
+              <dt>Preis</dt><dd class="vn-titel">VB</dd>
+            </dl>
+            <p class="vn-fazit">Es fehlen Größe, Zustand und Suchbegriffe.</p>
+          </div>
+          <div class="vn-karte nachher">
+            <p class="vn-etikett">Nachher: von FastPaketz geschrieben</p>
+            <dl>
+              <dt>Titel</dt><dd class="vn-titel">Pullover grün Gr. M</dd>
+              <dt>Beschreibung</dt><dd class="vn-text">Pullover in Grün, Größe M.
+Sehr guter Zustand, kaum Gebrauchsspuren.
+Mir sind keine Mängel aufgefallen.
+
+Tierfreier Haushalt.
+Versand innerhalb von 2 Tagen.
+Bei Fragen melde dich gern.
+
+Suchbegriffe: pullover, pulli, sweater, grün, größe m</dd>
+              <dt>Preis</dt><dd class="vn-titel">20 €</dd>
+            </dl>
+            <p class="vn-fazit">Vorschlag: Fair, 8 € Gewinn. Mit Größe, Zustand, Mängeln und Suchbegriffen.</p>
+          </div>
+        </div>
+      </article>
+      <article class="vn" aria-labelledby="vn-jeans">
+        <h3 id="vn-jeans">Blaue Jeans, für 25 € gekauft</h3>
+        <figure class="vn-foto"><img src="../img/vn-jeans.webp" width="480" height="480" loading="lazy" alt="Beispielfoto: Hände halten eine zusammengelegte blaue Jeans über einer Holzschublade."><figcaption>KI-erzeugtes Beispielfoto, unbearbeitet.</figcaption></figure>
+        <div class="vn-paar">
+          <div class="vn-karte">
+            <p class="vn-etikett">Vorher: schnelles Inserat (ausgedachtes Beispiel)</p>
+            <dl>
+              <dt>Titel</dt><dd class="vn-titel">jeans</dd>
+              <dt>Beschreibung</dt><dd>passt mir nicht mehr</dd>
+              <dt>Preis</dt><dd class="vn-titel">VB</dd>
+            </dl>
+            <p class="vn-fazit">Es fehlen Größe, Zustand und Suchbegriffe.</p>
+          </div>
+          <div class="vn-karte nachher">
+            <p class="vn-etikett">Nachher: von FastPaketz geschrieben</p>
+            <dl>
+              <dt>Titel</dt><dd class="vn-titel">Jeans blau Gr. W32/L32</dd>
+              <dt>Beschreibung</dt><dd class="vn-text">Jeans in Blau, Größe W32/L32.
+Sehr guter Zustand, kaum Gebrauchsspuren.
+Mir sind keine Mängel aufgefallen.
+
+Tierfreier Haushalt.
+Versand innerhalb von 2 Tagen.
+Bei Fragen melde dich gern.
+
+Suchbegriffe: jeans, denim, hose, blau, größe w32/l32</dd>
+              <dt>Preis</dt><dd class="vn-titel">38 €</dd>
+            </dl>
+            <p class="vn-fazit">Vorschlag: Fair, 13 € Gewinn. Mit Größe, Zustand, Mängeln und Suchbegriffen.</p>
+          </div>
+        </div>
+      </article>
+    </div>
+    <p class="notiz">„Tierfreier Haushalt“ und „Versand innerhalb von 2 Tagen“ stammen aus den Profilangaben des Testkontos, nicht vom Bot. Der Preis ist ein Vorschlag aus dem Einkaufspreis, entscheiden tust du.</p>
   </div>
 </section>
 
