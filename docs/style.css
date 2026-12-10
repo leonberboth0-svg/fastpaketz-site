@@ -89,7 +89,12 @@ strong { font-weight: 650; }
   .menue { order: 0; width: auto; border: 0; margin-left: var(--a2); }
   .menue ul { column-gap: 1.75rem; }
 }
-@media (max-width: 59.99rem) { html { scroll-padding-top: 8.5rem; } }
+@media (max-width: 59.99rem) {
+  html { scroll-padding-top: 8.5rem; }
+  /* Luft um den Warteliste-Knopf, sonst klebt er (und sein Fokusrahmen) am Bildschirmrand */
+  .kopf .breite { padding-top: .5rem; }
+  .menue { margin-top: .5rem; }
+}
 @media (max-width: 22rem) { .kopf .breite { column-gap: .5rem; } .marke { font-size: 1rem; } .kopf-knopf { padding: 0 .8rem; } .menue ul { column-gap: .9rem; } }
 
 /* ---------- Fuß ---------- */
