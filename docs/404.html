@@ -2,37 +2,69 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'none'; style-src 'self'; img-src 'self'; font-src 'none'; connect-src 'none'; media-src 'none'; object-src 'none'; frame-src 'none'; worker-src 'none'; manifest-src 'self'; base-uri 'self'; form-action 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Page not found · FastPaketz</title>
+<meta name="description" content="This page does not exist. FastPaketz is a tool in development for people who sell second-hand clothes.">
 <meta name="robots" content="noindex">
-<meta name="theme-color" content="#0a0a0c">
+<meta name="theme-color" content="#08100c">
 <link rel="icon" href="/favicon.ico" sizes="any">
-<!-- 404.html is served for every missing path, so it uses root paths and inline styles only. -->
-<style>
-:root { color-scheme: dark; }
-*, *::before, *::after { box-sizing: border-box; }
-body { margin: 0; min-height: 100vh; display: grid; place-items: center; padding: 2rem clamp(1rem, 5vw, 3rem); background: #0a0a0c; color: #f5f5f7; font: 450 1.0625rem/1.6 ui-sans-serif, -apple-system, BlinkMacSystemFont, "Helvetica Neue", "Segoe UI", Roboto, Arial, sans-serif; overflow-wrap: break-word; }
-main { max-width: 34rem; }
-.logo { display: grid; place-items: center; width: 3rem; height: 3rem; margin-bottom: 1.5rem; border-radius: .875rem; background: #3ddc97; color: #03140c; font-weight: 800; letter-spacing: -.04em; }
-h1 { margin: 0 0 .75rem; font-size: clamp(2rem, 1.4rem + 3vw, 3rem); line-height: 1.1; letter-spacing: -.03em; }
-p { margin: 0 0 1rem; color: #b9bac5; }
-hr { margin: 2rem 0; border: 0; border-top: 1px solid rgb(255 255 255 / .1); }
-a { display: inline-flex; align-items: center; min-height: 2.75rem; color: #5ee2a8; font-weight: 600; text-underline-offset: .2em; }
-a:focus-visible { outline: 3px solid #3ddc97; outline-offset: 3px; border-radius: .25rem; }
-</style>
+<link rel="icon" href="/img/favicon-32.png" type="image/png" sizes="32x32">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="stylesheet" href="/style.css">
 </head>
 <body>
-<main>
-  <div class="logo" aria-hidden="true">FP</div>
-  <h1>Page not found</h1>
-  <p>This page doesn't exist (anymore). FastPaketz is still in development.</p>
-  <p><a href="/">Go to the FastPaketz home page</a></p>
-  <hr>
-  <div lang="de">
-    <h2 style="margin:0 0 .5rem;font-size:1.25rem">Seite nicht gefunden</h2>
-    <p>Diese Seite gibt es nicht (mehr). FastPaketz ist noch in Entwicklung.</p>
-    <p><a href="/de/">Zur deutschen Startseite</a></p>
+<a class="sprung" href="#inhalt">Skip to content</a>
+<header class="kopf">
+  <div class="breite">
+    <a class="marke" href="/"><img src="/img/fp-192.png" width="32" height="32" alt="">FastPaketz</a>
+    <nav class="menue" aria-label="Main menu"><ul><li><a href="/tutorial/">Tutorial</a></li><li><a href="/price-check.html">Price check</a></li><li><a href="/templates/">Templates</a></li><li><a href="/blog/">Blog</a></li></ul></nav>
+    <div class="kopf-rechts">
+      <a class="sprache" href="/de/" hreflang="de" lang="de">DE<span class="nur-leser"> – Deutsch</span></a>
+      <a class="kopf-knopf" href="/#waitlist">Waitlist</a>
+    </div>
   </div>
+</header>
+
+<main id="inhalt" class="breite nicht-da">
+<p class="status">404</p>
+<h1>Page not found</h1>
+<p class="lead">This page doesn’t exist (anymore). FastPaketz is still in development.</p>
+<div class="aktion"><a class="knopf" href="/">Go to the home page</a><a href="/tutorial/">Free 30-day tutorial</a></div>
+<hr>
+<div lang="de">
+  <h2>Seite nicht gefunden</h2>
+  <p class="lead">Diese Seite gibt es nicht (mehr). FastPaketz ist noch in Entwicklung.</p>
+  <div class="aktion"><a href="/de/">Zur deutschen Startseite</a><a href="/de/tutorial/">Kostenloses 30-Tage-Tutorial</a></div>
+</div>
 </main>
+
+<footer class="fuss">
+  <div class="breite">
+    <div class="fuss-raster">
+      <div class="fuss-marke">
+        <a class="marke" href="/"><img src="/img/fp-192.png" width="32" height="32" alt="">FastPaketz</a>
+        <p>Photos in. Listing out. A tool in development for people who sell second-hand clothes.</p>
+      </div>
+      <nav aria-label="More from FastPaketz">
+        <ul>
+          <li><a class="fuss-wl" href="/#waitlist">Join the waitlist</a></li>
+          <li><a href="/tutorial/">30-day tutorial</a></li>
+          <li><a href="/price-check.html">Price check</a></li>
+          <li><a href="/templates/">Free templates</a></li>
+          <li><a href="/blog/">Blog</a></li>
+          <li><a href="/vs-writing-it-yourself.html">FastPaketz vs. writing it yourself</a></li>
+          <li><a href="/legal-notice.html">Legal notice</a></li>
+          <li><a href="/privacy.html">Privacy policy</a></li>
+          <li><a href="/de/" hreflang="de" lang="de">Deutsch</a></li>
+        </ul>
+      </nav>
+    </div>
+    <div class="fuss-klein">
+      <p>FastPaketz is not affiliated with Vinted. “Vinted” is a trademark of its owners and is only mentioned to explain what FastPaketz is meant for.</p>
+      <p>No cookies, no analytics, no external fonts on this website.</p>
+    </div>
+  </div>
+</footer>
 </body>
 </html>
