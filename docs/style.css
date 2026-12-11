@@ -95,7 +95,16 @@ strong { font-weight: 650; }
   .kopf .breite { padding-top: .5rem; }
   .menue { margin-top: .5rem; }
 }
-@media (max-width: 22rem) { .kopf .breite { column-gap: .5rem; } .marke { font-size: 1rem; } .kopf-knopf { padding: 0 .8rem; } .menue ul { column-gap: .9rem; } }
+/* Schmale Handys: Kopf bleibt zweizeilig (oben Marke und Knopf, darunter Menü) */
+@media (max-width: 24rem) {
+  .kopf .breite { width: calc(100% - 1.5rem); column-gap: .4rem; }
+  .marke { gap: .45rem; font-size: 1rem; }
+  .kopf-rechts { gap: .25rem; }
+  .sprache { padding: 0 .25rem; }
+  .kopf-knopf { padding: 0 .8rem; font-size: .875rem; }
+  .menue ul { flex-wrap: nowrap; column-gap: .85rem; }
+  .menue a { font-size: .875rem; white-space: nowrap; }
+}
 
 /* ---------- Fuß ---------- */
 .fuss { margin-top: var(--a6); padding-block: var(--a5) var(--a4); background: var(--ton); border-top: 1px solid var(--linie); color: var(--tinte-2); font-size: .9375rem; }
@@ -224,12 +233,19 @@ main + .fuss, .seite-start .fuss { margin-top: 0; }
 .fluss-unten .bildnotiz { margin-top: 0; }
 @media (min-width: 64rem) { .einstieg-raster { grid-template-columns: 1fr 1fr; gap: var(--a5); } }
 @media (max-width: 63.99rem) {
-  /* Handy/Tablet: erst Überschrift und Satz „für wen, was“, dann das Beispiel, danach Knopf und Vorteile.
-     So steht auf dem ersten Bildschirm, was es ist, und ein Stück Inserat liegt trotzdem über der Falz. */
+  /* Handy/Tablet: erst Überschrift und Satz „für wen, was“, dann der Knopf, danach das Beispiel und die Vorteile.
+     So steht auf dem ersten Bildschirm, was es ist, und der Anfang des Beispiels liegt noch über der Falz. */
   .einstieg-raster { gap: var(--a3); justify-items: start; }
   .einstieg-text { display: contents; }
   .fluss { order: 4; width: 100%; max-width: 34rem; margin-bottom: var(--a1); }
   .einstieg-text > :nth-child(n+5) { order: 5; }
+  /* Knopf und „1 Monat gratis“ vor das Beispiel, der Rest bleibt darunter */
+  .einstieg-text > .aktion, .einstieg-text > .vorteile { display: contents; }
+  .einstieg .aktion > .knopf { order: 2; }
+  .einstieg .vorteile > li:first-child { order: 3; margin-top: -.6rem; }
+  .einstieg .aktion > .link-pfeil, .einstieg .vorteile > li + li { order: 5; }
+  .einstieg .vorteile > li + li { margin-top: -1rem; }
+  .haken-satz { font-size: 1rem; letter-spacing: -.01em; } /* passt ab 375 px in eine Zeile */
 }
 @media (max-width: 40rem) {
   .fluss-foto { grid-column: 1 / span 7; }
@@ -778,7 +794,7 @@ section.quellen ul { display: grid; gap: .4rem; margin-top: .75rem; padding-left
   .reiter label::before { border: 2px solid CanvasText; }
 }
 
-/* ---------- Startseite kurz (Handy höchstens 10.000 px, plan/ideen/website) ----------
+/* ---------- Startseite kurz (Handy höchstens rund 10.500 px bei 390 px Breite, plan/ideen/website) ----------
    Zuklappen mit <details>, ohne JavaScript. Ab 64rem bleibt alles offen wie bisher (wo der Browser ::details-content kann). */
 /* Fehler behoben: bei „Bewegung reduzieren“ lag das Foto über dem Inserat (ohne Animation kein eigener Stapel) */
 .fluss-inserat { position: relative; z-index: 1; }
