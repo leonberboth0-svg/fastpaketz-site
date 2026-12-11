@@ -288,18 +288,18 @@ main + .fuss, .seite-start .fuss { margin-top: 0; }
 .reiter label:hover { color: var(--tinte); }
 .beispiel-feld { display: none; }
 @media (max-width: 40rem) { .reiter { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); width: 100%; } .reiter label { padding: .35rem .6rem; } }
-#bsp-kleid:checked ~ .felder-raster #feld-kleid,
-#bsp-pullover:checked ~ .felder-raster #feld-pullover,
-#bsp-jeansjacke:checked ~ .felder-raster #feld-jeansjacke { display: block; }
-#bsp-kleid:checked ~ .reiter [for="bsp-kleid"],
-#bsp-pullover:checked ~ .reiter [for="bsp-pullover"],
-#bsp-jeansjacke:checked ~ .reiter [for="bsp-jeansjacke"] { color: var(--tinte); }
-#bsp-kleid:checked ~ .reiter [for="bsp-kleid"]::before,
-#bsp-pullover:checked ~ .reiter [for="bsp-pullover"]::before,
-#bsp-jeansjacke:checked ~ .reiter [for="bsp-jeansjacke"]::before { opacity: 1; transform: none; }
-#bsp-kleid:focus-visible ~ .reiter [for="bsp-kleid"],
-#bsp-pullover:focus-visible ~ .reiter [for="bsp-pullover"],
-#bsp-jeansjacke:focus-visible ~ .reiter [for="bsp-jeansjacke"] { outline: 3px solid var(--gruen); outline-offset: 2px; }
+#bsp-cargohose:checked ~ .felder-raster #feld-cargohose,
+#bsp-tshirt:checked ~ .felder-raster #feld-tshirt,
+#bsp-jogginghose:checked ~ .felder-raster #feld-jogginghose { display: block; }
+#bsp-cargohose:checked ~ .reiter [for="bsp-cargohose"],
+#bsp-tshirt:checked ~ .reiter [for="bsp-tshirt"],
+#bsp-jogginghose:checked ~ .reiter [for="bsp-jogginghose"] { color: var(--tinte); }
+#bsp-cargohose:checked ~ .reiter [for="bsp-cargohose"]::before,
+#bsp-tshirt:checked ~ .reiter [for="bsp-tshirt"]::before,
+#bsp-jogginghose:checked ~ .reiter [for="bsp-jogginghose"]::before { opacity: 1; transform: none; }
+#bsp-cargohose:focus-visible ~ .reiter [for="bsp-cargohose"],
+#bsp-tshirt:focus-visible ~ .reiter [for="bsp-tshirt"],
+#bsp-jogginghose:focus-visible ~ .reiter [for="bsp-jogginghose"] { outline: 3px solid var(--gruen); outline-offset: 2px; }
 
 .schritte { display: grid; gap: var(--a4); }
 .schritt { display: grid; gap: var(--a2); align-content: start; }
@@ -784,7 +784,7 @@ section.quellen ul { display: grid; gap: .4rem; margin-top: .75rem; padding-left
 }
 
 @media (prefers-reduced-motion: reduce) {
-  *, *::before, *::after { animation: none !important; transition-duration: .01ms !important; }
+  *, *::before, *::after { animation: none !important; transition: none !important; }
 }
 
 @media (forced-colors: active) {
@@ -941,9 +941,6 @@ main.breite { box-shadow: 0 0 0 100vmax var(--grund); clip-path: inset(0 -100vma
 .sprachwahl a:hover { background: rgb(255 255 255 / .08); }
 .sprachwahl a[aria-current] { color: var(--mint); font-weight: 650; }
 .sprach-hinweis { max-width: 34rem; padding-left: 1rem; border-left: 3px solid var(--mint); color: var(--auf-dunkel-2); font-size: .9375rem; line-height: 1.5; }
-.fluss-foto--zeichnung { display: grid; align-items: center; aspect-ratio: 4 / 5; border: 1px solid var(--dunkel-linie); background: var(--dunkel-2); color: var(--mint); }
-/* linke Hälfte: rechts liegt die Inserat-Karte darüber */
-.zeichnung { width: 54%; height: auto; margin-left: 3%; }
 .original { max-width: 48rem; margin-top: var(--a3); border: 0; }
 .original > summary { display: inline-flex; min-height: 2.75rem; justify-content: flex-start; padding-block: .5rem; color: var(--gruen); font-size: .9375rem; }
 /* Behebt auch auf EN/DE: bei „weniger Bewegung“ lag die Inserat-Karte im Einstieg hinter dem Foto. */
@@ -953,3 +950,26 @@ main.breite { box-shadow: 0 0 0 100vmax var(--grund); clip-path: inset(0 -100vma
   .seite-start .raster-3 > li > h3:first-child { grid-column: 1 / -1; }
   .seite-start .plaene > li > .haken-liste { padding-bottom: .7rem; }
 }
+
+/* 11.12.2026 (echte Fotos): auf dem Handy die Inserat-Karte etwas tiefer, damit das Teil auf dem Foto erkennbar bleibt. */
+@media (max-width: 40rem) { .fluss-inserat { margin-top: 5.5rem; } }
+
+/* Kanal-Seiten (/tiktok/, /instagram/, /x/ und /de/...): alles Wichtige auf dem ersten Bildschirm, auch im kleinen App-Browser. */
+.kopf--schlank .breite { min-height: 3.25rem; justify-content: space-between; }
+.kanal { padding-block: 1.1rem 3rem; }
+.kanal-raster { display: grid; gap: var(--a4); justify-items: center; }
+.kanal-text { display: grid; gap: .85rem; width: 100%; max-width: 34rem; }
+.kanal .lead { font-size: 1.0625rem; line-height: 1.4; }
+.kanal-aktion { display: grid; gap: .5rem; }
+.kanal-aktion .knopf { width: 100%; font-size: 1.125rem; }
+.kanal-gratis { text-align: center; color: var(--mint); font-weight: 650; }
+.kanal-hilfe { display: grid; gap: .5rem; padding: .75rem .9rem; border: 1px solid var(--dunkel-linie); border-radius: var(--r-s); background: var(--dunkel-2); color: var(--auf-dunkel-2); font-size: .875rem; line-height: 1.4; }
+.kanal .fluss { width: 100%; max-width: 34rem; }
+.kanal-video .breite { display: grid; gap: var(--a3); justify-items: center; text-align: center; }
+.kanal-video figure { display: grid; gap: .75rem; justify-items: center; max-width: 24rem; }
+.kanal-video figcaption { color: var(--tinte-2); font-size: .875rem; }
+.link-pfeil--weiter::after { content: "\2192"; }
+.link-pfeil--weiter:hover::after { transform: translateX(3px); }
+.fuss--schlank { margin-top: 0; padding-block: var(--a3); }
+.fuss--schlank .fuss-klein { margin-top: .5rem; padding-top: var(--a2); }
+@media (min-width: 64rem) { .kanal { padding-block: 4rem; } .kanal-raster { grid-template-columns: 1fr 1fr; align-items: center; gap: var(--a5); } }
