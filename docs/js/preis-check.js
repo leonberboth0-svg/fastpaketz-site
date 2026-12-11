@@ -13,7 +13,7 @@ const T = DE ? {
   geschenkt: (c) => `${euro(c)} Gewinn (geschenkt)`,
   fehler: {
     bezahlt: 'Trag ein, was du bezahlt hast, zum Beispiel 12 oder 12,50 (0 € bei einem Geschenk, höchstens 100.000 €).',
-    neupreis: 'Der Neupreis ist unlesbar. Lass das Feld sonst leer.',
+    neupreis: 'Trag den Neupreis als Zahl ein, zum Beispiel 40, oder lass das Feld leer.',
   },
   fehlt: { neupreis: 'Für ein geschenktes Teil brauche ich den Neupreis. Trag ihn unten ein.', neupreisZuKlein: 'Unter 1 € schlage ich keinen Preis vor. Prüf den Neupreis noch einmal.' },
   warn: {
@@ -40,7 +40,7 @@ const T = DE ? {
   geschenkt: (c) => `${euro(c)} profit (gift)`,
   fehler: {
     bezahlt: 'Enter what you paid, for example 12 or 12.50 (0 for a gift, at most 100,000).',
-    neupreis: 'The retail price can’t be read. Otherwise leave the field empty.',
+    neupreis: 'Enter the retail price as a number, for example 40, or leave the field empty.',
   },
   fehlt: { neupreis: 'For a gift I need the retail price. Enter it below.', neupreisZuKlein: 'I don’t suggest prices under €1. Please check the retail price.' },
   warn: {

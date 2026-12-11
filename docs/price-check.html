@@ -20,10 +20,10 @@
 <meta property="og:title" content="Free price check for second-hand clothes · FastPaketz">
 <meta property="og:description" content="Enter what you paid and the condition, get three price suggestions (Quick sale, Fair, Bold) with your profit. Free, runs only in your browser, nothing is saved.">
 <meta property="og:url" content="https://fastpaketz.com/price-check.html">
-<meta property="og:image" content="https://fastpaketz.com/og-image.png">
+<meta property="og:image" content="https://fastpaketz.com/img/og-price-check-en.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="FastPaketz logo with the words: Photos in. Listing out. Coming soon.">
+<meta property="og:image:alt" content="FastPaketz: How much to ask? Free price check. Example: €27, €33, €40.">
 <meta property="og:locale" content="en_GB">
 <meta property="og:locale:alternate" content="de_DE">
 <meta name="twitter:card" content="summary_large_image">
@@ -36,7 +36,7 @@
     <a class="marke" href="./"><img src="img/fp-192.png" width="32" height="32" alt="">FastPaketz</a>
     <nav class="menue" aria-label="Main menu"><ul><li><a href="tutorial/">Tutorial</a></li><li><a href="price-check.html" aria-current="page">Price check</a></li><li><a href="templates/">Templates</a></li><li><a href="blog/">Blog</a></li></ul></nav>
     <div class="kopf-rechts">
-      <a class="sprache" href="de/preis-check.html" hreflang="de" lang="de">DE<span class="nur-leser"> – Deutsch</span></a>
+      <details class="sprachwahl"><summary class="sprache">EN<span class="nur-leser">, change language</span></summary><ul><li><a href="price-check.html" hreflang="en" lang="en" aria-current="true">English</a></li><li><a href="de/preis-check.html" hreflang="de" lang="de">Deutsch</a></li><li><a href="fr/" hreflang="fr" lang="fr">Français</a></li><li><a href="es/" hreflang="es" lang="es">Español</a></li><li><a href="it/" hreflang="it" lang="it">Italiano</a></li></ul></details>
       <a class="kopf-knopf" href="./#waitlist">Waitlist</a>
     </div>
   </div>
@@ -45,7 +45,7 @@
 <main id="inhalt" class="breite text">
 <div class="seitenkopf">
   <p class="status">Free · runs only in your browser</p>
-  <h1>Price check: what could your item sell for?</h1>
+  <h1>Price check: how much could you ask for your item?</h1>
   <p class="lead">Enter what you paid and the condition. You get three suggestions, from “Quick sale” to “Bold”, and what would be left for you. It is the same calculation as in the FastPaketz app, which is still in development.</p>
 </div>
 <div class="hinweis-box" role="note">
@@ -77,7 +77,7 @@
     <div class="feld">
       <label for="pc-neu">Retail price when new (€) <span class="optional">(optional)</span></label>
       <input id="pc-neu" name="neu" type="text" inputmode="decimal" autocomplete="off" spellcheck="false" aria-describedby="pc-neu-hilfe pc-neu-fehler">
-      <p id="pc-neu-hilfe" class="feld-hilfe">Needed for gifts. If you enter it, the suggestion stays below what the item costs new.</p>
+      <p id="pc-neu-hilfe" class="feld-hilfe">Needed for gifts. If you enter it, no suggestion goes above it.</p>
       <p id="pc-neu-fehler" class="feld-fehler" hidden></p>
     </div>
     <button class="knopf" type="submit">Show suggestions</button>
@@ -89,11 +89,11 @@
   <h2 id="how-titel">How the suggestion is worked out</h2>
   <p>No magic and no market data, just a few fixed rules. They are the starting assumptions of the app and may still change.</p>
   <ul class="punkte">
-    <li><strong>Bought to resell:</strong> what you paid plus a markup. The markup is higher for cheap items and lower for expensive ones: about 90&nbsp;% at €5, 57&nbsp;% at €20, 42&nbsp;% at €50 and 34&nbsp;% at €100. It is never below 12&nbsp;% or above 100&nbsp;%, and at least €2. The condition only counts if you also enter the retail price.</li>
-    <li><strong>Worn it yourself:</strong> a share of what you paid, depending on the condition: new with tags 80&nbsp;%, new without tags 70&nbsp;%, very good 55&nbsp;%, good 42&nbsp;%, satisfactory 28&nbsp;%. Never more than you paid.</li>
+    <li><strong>Bought to resell:</strong> what you paid plus a markup. The markup is higher for cheap items and lower for expensive ones: about 90% at €5, 57% at €20, 42% at €50 and 34% at €100. It is never below 12% or above 100%, and at least €2. The condition only counts if you also enter the retail price.</li>
+    <li><strong>Worn it yourself:</strong> a share of what you paid, depending on the condition: new with tags 80%, new without tags 70%, very good 55%, good 42%, satisfactory 28%. Never more than you paid.</li>
     <li><strong>Gift (you paid 0):</strong> the same share, but of the retail price.</li>
     <li><strong>With a retail price:</strong> “Fair” is capped at that share of the retail price, and no suggestion is above the retail price.</li>
-    <li><strong>Quick sale and Bold</strong> sit below and above “Fair”: for T-shirts and accessories 15&nbsp;% each way, for jackets, shoes, bags and dresses 20&nbsp;% below and 28&nbsp;% above, for everything else 18&nbsp;% below and 22&nbsp;% above. If you bought to resell, “Quick sale” doesn't go below what you paid as long as “Fair” is above it.</li>
+    <li><strong>Quick sale and Bold</strong> sit below and above “Fair”: for T-shirts and accessories 15% each way, for jackets, shoes, bags and dresses 20% below and 28% above, for everything else 18% below and 22% above. If you bought to resell, “Quick sale” doesn't go below what you paid as long as “Fair” is above it.</li>
     <li><strong>Rounding:</strong> to 50 cents under €10, to whole euros under €60, to €5 under €150 and to €10 above that. Never under €1.</li>
     <li><strong>Profit</strong> is the price minus what you paid. Fees, shipping and packaging are not deducted.</li>
   </ul>
@@ -132,9 +132,13 @@
           <li><a href="templates/">Free templates</a></li>
           <li><a href="blog/">Blog</a></li>
           <li><a href="vs-writing-it-yourself.html">FastPaketz vs. writing it yourself</a></li>
+          <li><a href="invite.html">Invite friends</a></li>
           <li><a href="legal-notice.html">Legal notice</a></li>
           <li><a href="privacy.html">Privacy policy</a></li>
           <li><a href="de/preis-check.html" hreflang="de" lang="de">Deutsch</a></li>
+          <li><a href="fr/" hreflang="fr" lang="fr">Français</a></li>
+          <li><a href="es/" hreflang="es" lang="es">Español</a></li>
+          <li><a href="it/" hreflang="it" lang="it">Italiano</a></li>
         </ul>
       </nav>
     </div>

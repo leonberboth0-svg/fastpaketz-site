@@ -340,7 +340,7 @@ dt { color: var(--tinte-2); }
 
 /* Demo-Video */
 .demo { display: grid; gap: var(--a5); align-items: center; }
-@media (min-width: 52rem) { .demo { grid-template-columns: minmax(0, 1fr) minmax(0, 21rem); } }
+@media (min-width: 52rem) { .demo { grid-template-columns: minmax(0, 1fr) minmax(0, 21rem); } .demo > figure { grid-column: 2; grid-row: 1 / span 2; } .demo:has(> .demo-text) { row-gap: 0; } .demo > div:first-child { align-self: end; } .demo > .demo-text { grid-column: 1; align-self: start; } }
 .telefon { justify-self: center; width: min(100%, 19rem); padding: .5rem; border-radius: 2.4rem; background: var(--dunkel); box-shadow: var(--schatten); }
 .telefon video, .telefon img { width: 100%; height: auto; aspect-ratio: 9 / 16; border-radius: 1.9rem; background: #000; }
 .demo figcaption { margin-top: .75rem; color: var(--tinte-2); font-size: .875rem; text-align: center; }
@@ -490,6 +490,8 @@ main.text { padding-block: clamp(2.25rem, 6vw, 4.5rem) var(--a6); }
 .artikel h3 { margin-top: var(--a3); }
 .artikel > p, .artikel > ul, .artikel > ol { margin-top: var(--a2); color: var(--tinte-2); }
 .artikel .punkte { margin-top: var(--a2); }
+.artikel > .fragen-liste { margin-top: var(--a3); }
+.abschluss .ad-label { margin-bottom: .75rem; }
 ul.quellen { display: grid; gap: .4rem; padding-left: 1.25rem; list-style: disc; color: var(--tinte-2); font-size: .9375rem; }
 ul.quellen a, .quellen li a { display: inline-block; padding-block: .2rem; }
 div.weiter, ul.weiter { display: grid; gap: .25rem; }
@@ -776,6 +778,104 @@ section.quellen ul { display: grid; gap: .4rem; margin-top: .75rem; padding-left
   .reiter label::before { border: 2px solid CanvasText; }
 }
 
+/* ---------- Startseite kurz (Handy höchstens 10.000 px, plan/ideen/website) ----------
+   Zuklappen mit <details>, ohne JavaScript. Ab 64rem bleibt alles offen wie bisher (wo der Browser ::details-content kann). */
+/* Fehler behoben: bei „Bewegung reduzieren“ lag das Foto über dem Inserat (ohne Animation kein eigener Stapel) */
+.fluss-inserat { position: relative; z-index: 1; }
+.seite-start .demo .lead { margin-top: .75rem; }
+.klapp { border: 0; }
+.klapp > summary { min-height: 2.75rem; padding-block: .6rem; font-size: .9375rem; }
+.klapp > summary h3 { font-size: 1.125rem; }
+.klapp > div { padding: .25rem 0 0; color: inherit; } /* sonst grauer als der Text daneben */
+.klapp .nie-liste { border-top: 0; }
+.karte > .klapp, .eingaben > .klapp { border-top: 1px solid var(--linie); }
+.vn-karte > .klapp, .inserat > .klapp { color: inherit; }
+.inserat > .klapp > div { display: grid; gap: var(--a2); }
+.inserat .inserat-hinweis { padding-top: 0; border-top: 0; }
+.eingaben > .bezahlt { padding-bottom: 0; border-bottom: 0; }
+.fassungen-block { margin-top: var(--a4); }
+.fassungen-block > div { padding: 0; }
+.fassungen-innen { display: grid; gap: var(--a3); }
+.wl .klapp > summary { color: var(--auf-dunkel); }
+.wl .klapp > summary::after { color: var(--mint); }
+.nur-breit { display: none; }
+@supports selector(details::details-content) {
+  @media (min-width: 64rem) {
+    .klapp--breit-offen::details-content { content-visibility: visible; block-size: auto; opacity: 1; }
+    .klapp--breit-offen > summary { display: none; }
+    .klapp .nur-breit { display: block; }
+  }
+}
+@media (max-width: 63.99rem) {
+  .seite-start .abschnitt { padding-block: 2rem; }
+  .seite-start .wl { padding-block: 2.5rem; }
+  .seite-start .abschnitt-kopf { margin-bottom: 1.25rem; }
+  .seite-start .einstieg { padding-bottom: 1.75rem; }
+  .seite-start .fassungen-block { margin-top: var(--a2); }
+  .seite-start .abschnitt-kopf > p:not(.augenbraue) { margin-top: .75rem; font-size: 1rem; }
+  .seite-start .augenbraue { margin-bottom: .6rem; }
+  .seite-start .reiter { margin-bottom: var(--a3); }
+  .seite-start .schritte { gap: var(--a3); }
+  .seite-start .wl-raster, .seite-start .demo { gap: var(--a3); }
+}
+@media (max-width: 40rem) {
+  /* Leistungsband: wiederholt nur, was darunter steht */
+  .seite-start .band { display: none; }
+  .seite-start .notiz, .seite-start .bildnotiz { font-size: .8125rem; }
+  /* Demo: Telefon kleiner */
+  .seite-start .telefon { width: min(100%, 12.5rem); border-radius: 1.8rem; }
+  .seite-start .telefon video { border-radius: 1.35rem; }
+  /* Für wen: kompakte Karten */
+  .seite-start .raster-3 { gap: .75rem; }
+  .seite-start .raster-3 > li { grid-template-columns: 2rem minmax(0, 1fr); gap: .3rem .75rem; align-items: center; padding: 1rem 1.1rem; }
+  .seite-start .raster-3 .zeichen { width: 2rem; height: 2rem; margin: 0; }
+  .seite-start .raster-3 p { grid-column: 1 / -1; font-size: .9375rem; line-height: 1.5; }
+  .seite-start .raster-3 .wert { display: none; } /* Zahlen stehen schon in den Beispielen oben */
+  /* Nie: engere Liste */
+  .seite-start .nie-liste li { gap: .75rem; padding: .6rem 0; align-items: center; font-size: .9375rem; line-height: 1.4; }
+  .seite-start .nie-liste li, .seite-start .nie-liste li::before { grid-template-columns: 1.6rem 1fr; }
+  .seite-start .nie-liste li::before { width: 1.6rem; height: 1.6rem; }
+  /* Pakete: Name, Preis, Menge sofort, Leistungen zum Aufklappen */
+  .seite-start .plaene { gap: .75rem; }
+  .seite-start .plaene > li { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: .2rem 1rem; align-items: start; padding: 1rem 1.1rem .4rem; }
+  .seite-start .plaene > li > :nth-child(n+4) { grid-column: 1 / -1; }
+  .seite-start .plaene h3 { grid-row: 1; }
+  .seite-start .plaene .wofuer { grid-row: 2; font-size: .9375rem; line-height: 1.45; }
+  .seite-start .plaene .preis { grid-column: 2; grid-row: 1 / span 2; text-align: right; line-height: 1.35; }
+  .seite-start .plaene .preis strong { font-size: 1.625rem; }
+  .seite-start .plaene .menge { padding-block: .3rem .2rem; border-block: 0; }
+  .seite-start .unter-preisen { margin-top: var(--a3); }
+  /* Kostenlos heute: kompakte Karten */
+  .seite-start .karten { gap: .75rem; }
+  .seite-start .karten > li { gap: 0; padding: .6rem 1.1rem .8rem; }
+  .seite-start .karten p { font-size: .9375rem; line-height: 1.45; }
+  .seite-start #free .karten > li:nth-child(n+3), .seite-start #kostenlos .karten > li:nth-child(n+3) { padding-block: .3rem; }
+  .seite-start #free .karten > li:nth-child(n+3) p, .seite-start #kostenlos .karten > li:nth-child(n+3) p { display: none; } /* Titel sagt es schon */
+  /* Fragen */
+  .seite-start .fragen { gap: var(--a2); }
+  .seite-start .fragen-liste summary { min-height: 2.9rem; padding-block: .5rem; font-size: 1rem; line-height: 1.35; }
+  /* Vorher/Nachher und Warteliste */
+  .seite-start .vn { gap: var(--a2); }
+  .seite-start .vn-karte { gap: .6rem; padding: 1rem 1.1rem; }
+  .seite-start .vn-kopf { grid-template-columns: 4rem minmax(0, 1fr); }
+  .seite-start .wl-kopf { gap: var(--a2); }
+  .seite-start .wl-kopf > p { font-size: 1rem; }
+  .seite-start .wl-kopf .vorteile { display: none; } /* stehen oben im Einstieg */
+  .seite-start .wl-schritte { gap: .6rem; }
+  .seite-start .wl-schritte > li { padding: .9rem 1rem; gap: .75rem; }
+  .seite-start .wl-kopf .socials { display: none; } /* steht gleich darunter noch einmal im Fuß */
+  .seite-start .fuss { padding-block: 2rem 1.5rem; }
+  .seite-start .fuss ul:not(.socials ul) { display: grid; grid-template-columns: 1fr 1fr; gap: 0 1rem; }
+  .seite-start .fuss-raster { gap: var(--a3); }
+  .seite-start .fuss-klein { margin-top: var(--a3); font-size: .8125rem; }
+}
+
+/* iPhone (Safari 26+): die Statusleiste nimmt die Farbe von body. Dunkel wie der Kopf statt weißer Streifen. */
+body { background: var(--dunkel); }
+main { background: var(--grund); }
+main.breite { box-shadow: 0 0 0 100vmax var(--grund); clip-path: inset(0 -100vmax); }
+@media print { main.breite { box-shadow: none; clip-path: none; } }
+
 /* ---------- Druck ---------- */
 @media print {
   @page { size: A4; margin: 12mm; }
@@ -813,4 +913,27 @@ section.quellen ul { display: grid; gap: .4rem; margin-top: .75rem; padding-left
   section.tag { break-inside: auto; border-color: #bbb; }
   .merk, .ad, .recht-box, .check label { break-inside: avoid; }
   .merk, .tag-nr { background: #fff; border: 1px solid #0a5c3a; color: #000; }
+}
+
+/* ---------- Sprachwahl im Kopf und Startseiten FR/ES/IT ---------- */
+.sprachwahl { position: relative; border: 0; }
+.sprachwahl > summary { gap: .35rem; min-height: 2.75rem; cursor: pointer; }
+.sprachwahl > summary::after { content: ""; width: .4rem; height: .4rem; margin-top: -.15rem; border: solid currentColor; border-width: 0 1.5px 1.5px 0; transform: rotate(45deg); }
+.sprachwahl[open] > summary::after { margin-top: .15rem; transform: rotate(225deg); }
+.sprachwahl > ul { position: absolute; right: 0; top: calc(100% + .25rem); z-index: 40; min-width: 10rem; padding: .4rem; border: 1px solid var(--dunkel-linie); border-radius: var(--r); background: var(--dunkel-2); box-shadow: 0 18px 40px -18px rgb(0 0 0 / .8); }
+.sprachwahl a { display: flex; align-items: center; min-height: 2.75rem; padding: 0 .85rem; border-radius: var(--r-s); color: var(--auf-dunkel); font-size: .9375rem; text-decoration: none; }
+.sprachwahl a:hover { background: rgb(255 255 255 / .08); }
+.sprachwahl a[aria-current] { color: var(--mint); font-weight: 650; }
+.sprach-hinweis { max-width: 34rem; padding-left: 1rem; border-left: 3px solid var(--mint); color: var(--auf-dunkel-2); font-size: .9375rem; line-height: 1.5; }
+.fluss-foto--zeichnung { display: grid; align-items: center; aspect-ratio: 4 / 5; border: 1px solid var(--dunkel-linie); background: var(--dunkel-2); color: var(--mint); }
+/* linke Hälfte: rechts liegt die Inserat-Karte darüber */
+.zeichnung { width: 54%; height: auto; margin-left: 3%; }
+.original { max-width: 48rem; margin-top: var(--a3); border: 0; }
+.original > summary { display: inline-flex; min-height: 2.75rem; justify-content: flex-start; padding-block: .5rem; color: var(--gruen); font-size: .9375rem; }
+/* Behebt auch auf EN/DE: bei „weniger Bewegung“ lag die Inserat-Karte im Einstieg hinter dem Foto. */
+.fluss-inserat { position: relative; z-index: 1; }
+@media (max-width: 40rem) {
+  /* FR/ES/IT: Nutzen-Karten ohne Nummer über die ganze Breite, Pakete ohne Klappzeile mit Rand unten */
+  .seite-start .raster-3 > li > h3:first-child { grid-column: 1 / -1; }
+  .seite-start .plaene > li > .haken-liste { padding-bottom: .7rem; }
 }
